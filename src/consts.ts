@@ -2,16 +2,16 @@
 //  DWAG SIT — site-wide content. Edit copy, prices & contact here.
 // ─────────────────────────────────────────────────────────────
 
-export const SITE_TITLE = 'DWAG SIT';
+export const SITE_TITLE = 'Sunnyside Day Care';
 export const SITE_TAGLINE = 'Trusted care in the Redwoods';
 export const SITE_DESCRIPTION =
   'Loving, reliable dog sitting, walking, daycare and overnight boarding in Redwood City and across San Mateo County.';
 
-export const FOUNDER = 'Karla Lada';
+export const FOUNDER = 'Kaily % Andy';
 
 // TODO: replace placeholder phone & email with the real ones.
 export const CONTACT = {
-  area: 'Redwood City · San Mateo County, CA',
+  area: 'San Mateo County, CA',
   phone: '+1 (650) 123-4567',
   phoneHref: 'tel:+16501234567',
   email: 'info@company.com',
