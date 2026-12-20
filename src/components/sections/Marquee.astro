@@ -1,0 +1,48 @@
+---
+import Icon from '../ui/Icon.astro';
+import { SERVICES } from '../../consts';
+const items = [...SERVICES.map((s) => s.title), 'Daily photo updates', 'Redwood City'];
+---
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    {[0, 1].map(() => (
+      <div class="group">
+        {items.map((t) => (
+          <span class="item">{t}<Icon name="paw" size={18} /></span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .marquee {
+    background: var(--sun);
+    color: var(--forest-deep);
+    overflow: hidden;
+    transform: rotate(-1.2deg);
+    margin: -1rem -1rem 0;
+    padding-block: 1rem;
+    position: relative;
+    z-index: 2;
+    border-block: 1.5px solid var(--forest-deep);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide 38s linear infinite;
+  }
+  .marquee:hover .track { animation-play-state: paused; }
+  .group { display: flex; }
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6rem;
+    padding-right: 1.6rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+    font-style: italic;
+    white-space: nowrap;
+  }
+  .item :global(svg) { color: var(--redwood); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+</style>

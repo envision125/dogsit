@@ -1,0 +1,81 @@
+---
+import Icon from '../ui/Icon.astro';
+const notes = [
+  { k: '24/7', v: 'Dedicated supervision under one roof', icon: 'moon' },
+  { k: 'Daily', v: 'Photo & video updates, every single day', icon: 'camera' },
+  { k: '1:1', v: 'Personal attention, never a kennel', icon: 'heart' },
+  { k: 'Free', v: 'Meet & greet before the first booking', icon: 'paw' },
+] as const;
+---
+<section class="section notes">
+  <div class="wrap">
+    <p class="label" data-reveal>Field notes · 01</p>
+    <p class="statement" data-reveal style="--d:1">
+      We treat every dog like <em>family</em>, with long sniffy walks, warm laps and
+      a cozy home that smells like the <em>redwoods</em>. You get peace of mind.
+      They get the best day ever.
+    </p>
+
+    <ul class="grid">
+      {notes.map((n, i) => (
+        <li data-reveal style={`--d:${i + 1}`}>
+          <span class="ico"><Icon name={n.icon} size={22} /></span>
+          <span class="k">{n.k}</span>
+          <span class="v">{n.v}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .notes { padding-top: clamp(6rem, 12vw, 9rem); }
+  .label { color: var(--redwood); }
+  .statement {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.9vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+    margin-top: 1.5rem;
+    font-variation-settings: "SOFT" 100;
+  }
+  .statement em { color: var(--redwood); font-weight: 400; }
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin: clamp(3rem, 7vw, 5rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1.5px solid var(--ink);
+  }
+  .grid li {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 1.75rem 1.5rem 0 0;
+    border-right: 1px solid var(--paper-3);
+    padding-left: 1.5rem;
+  }
+  .grid li:first-child { padding-left: 0; }
+  .grid li:last-child { border-right: 0; }
+  .ico {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--forest);
+    color: var(--sun);
+  }
+  .k {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1;
+    margin-top: 0.5rem;
+  }
+  .v { color: var(--ink-soft); font-size: 0.98rem; max-width: 22ch; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+    .grid li { border-right: 0; padding-left: 0; }
+  }
+</style>

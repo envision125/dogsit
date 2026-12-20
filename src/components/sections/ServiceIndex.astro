@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { SERVICES } from '../../consts';
+
+import boarding from '../../assets/bg-about.jpg';
+import walking from '../../assets/dog7.jpeg';
+import dropin from '../../assets/pet7.jpg';
+import daycare from '../../assets/bg-aboutus.jpg';
+import taxi from '../../assets/pet6.jpg';
+import meet from '../../assets/dog12.jpg';
+const photos = [boarding, walking, dropin, daycare, taxi, meet];
+---
+<section class="section services on-dark" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label" data-reveal>Field notes · 02</p>
+        <h2 class="display-lg" data-reveal style="--d:1">Six ways we<br /><span class="italic-accent">care for your crew.</span></h2>
+      </div>
+      <a href="/services/" class="btn btn--ghost" data-reveal style="--d:2">
+        Full details <span class="arrow"><Icon name="arrow" size={16} /></span>
+      </a>
+    </div>
+
+    <ol class="list">
+      {SERVICES.map((s, i) => (
+        <li data-reveal style={`--d:${i % 3}`}>
+          <a href="/services/" class="row">
+            <span class="code">{s.code}</span>
+            <span class="title">{s.title}</span>
+            <span class="blurb">{s.blurb}</span>
+            <span class="price">{s.price}{s.unit && <small>/{s.unit}</small>}</span>
+            <span class="go"><Icon name="arrow" size={18} /></span>
+            <span class="peek" aria-hidden="true">
+              <Image src={photos[i]} alt="" widths={[320, 480]} sizes="240px" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .services { background: var(--forest); }
+  .label { color: var(--sun); }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  .head h2 { margin-top: 1rem; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--paper) 25%, transparent); }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem 1.3fr 1.5fr 8rem 3rem;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.6rem 0;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
+    transition: padding 0.45s var(--ease), color 0.3s;
+  }
+  .code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--sun); }
+  .title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.05;
+    transition: transform 0.45s var(--ease);
+  }
+  .blurb { color: color-mix(in srgb, var(--paper) 72%, transparent); }
+  .price {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    text-align: right;
+  }
+  .price small { font-family: var(--font-mono); font-size: 0.72rem; opacity: 0.7; margin-left: 0.2rem; }
+  .go {
+    width: 2.8rem; height: 2.8rem;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1.5px solid currentColor;
+    justify-self: end;
+    transition: background 0.3s, color 0.3s, transform 0.45s var(--ease);
+  }
+  .peek {
+    position: absolute;
+    right: 14rem;
+    top: 50%;
+    width: 200px;
+    aspect-ratio: 4/5;
+    border-radius: 14px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-50%) rotate(6deg) scale(0.85);
+    transition: opacity 0.35s, transform 0.5s var(--ease);
+    z-index: 2;
+    box-shadow: 0 30px 50px -20px rgba(0,0,0,.6);
+  }
+  .peek :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .row:hover .title { transform: translateX(0.75rem); color: var(--sun); }
+  .row:hover .go { background: var(--sun); color: var(--forest-deep); border-color: var(--sun); transform: rotate(-45deg); }
+  @media (hover: hover) and (min-width: 1000px) {
+    .row:hover .peek { opacity: 1; transform: translateY(-50%) rotate(-4deg) scale(1); }
+  }
+  @media (max-width: 860px) {
+    .row { grid-template-columns: 2.5rem 1fr auto; gap: 0.4rem 1rem; }
+    .blurb { grid-column: 2 / -1; grid-row: 2; font-size: 0.95rem; }
+    .go, .peek { display: none; }
+    .price { font-size: 1.3rem; }
+  }
+</style>

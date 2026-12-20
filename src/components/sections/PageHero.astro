@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Topo from '../ui/Topo.astro';
+import Treeline from '../ui/Treeline.astro';
+interface Props { kicker: string; image?: ImageMetadata; imageAlt?: string; seed?: number }
+const { kicker, image, imageAlt = '', seed = 9 } = Astro.props;
+---
+<section class="phero on-dark">
+  <Topo seed={seed} peaks={3} opacity={0.15} />
+  <div class:list={['wrap grid', { 'has-img': !!image }]}>
+    <div class="copy">
+      <p class="label" data-reveal>{kicker}</p>
+      <h1 class="display-xl" data-reveal style="--d:1"><slot name="title" /></h1>
+      <div class="lede" data-reveal style="--d:2"><slot /></div>
+      <div class="actions" data-reveal style="--d:3"><slot name="actions" /></div>
+    </div>
+    {image && (
+      <figure class="frame" data-reveal style="--d:2">
+        <Image src={image} alt={imageAlt} widths={[480, 800, 1100]} sizes="(max-width: 880px) 90vw, 460px" loading="eager" />
+      </figure>
+    )}
+  </div>
+  <Treeline front="var(--paper)" back="var(--moss)" seed={seed + 4} />
+</section>
+<style>
+  .phero {
+    position: relative;
+    padding-top: clamp(8.5rem, 15vw, 11rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .phero :global(.topo) { color: var(--sage); z-index: -1; }
+  .label { color: var(--sun); }
+  .grid { display: grid; gap: 3rem; align-items: center; padding-bottom: clamp(2rem, 5vw, 4rem); }
+  .grid.has-img { grid-template-columns: 1.2fr 0.8fr; }
+  .copy { display: grid; gap: 1.6rem; justify-items: start; }
+  .actions:empty { display: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .frame {
+    margin: 0;
+    border-radius: 999px 999px var(--radius) var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 8px solid var(--paper);
+    box-shadow: 0 40px 60px -30px rgba(0,0,0,.7);
+  }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 880px) {
+    .grid.has-img { grid-template-columns: 1fr; }
+    .frame { max-width: 360px; }
+  }
+</style>

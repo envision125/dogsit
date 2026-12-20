@@ -1,236 +1,109 @@
 ---
-import Layout from "../layouts/Layout.astro";
-
-const businessName = "DWAG SIT";
-
-const services = [
-  {
-    icon: "🏡",
-    title: "Overnight Boarding",
-    price: "$65",
-    unit: "/ night",
-    description:
-      "Your dog stays overnight in a loving home environment with round-the-clock supervision, comfy sleeping arrangements, and plenty of cuddles.",
-    features: [
-      "24/7 supervision",
-      "Daily photo & video updates",
-      "Feeding on your dog's schedule",
-      "Cozy, home-like environment",
-    ],
-  },
-  {
-    icon: "🐾",
-    title: "Daily Dog Walking",
-    price: "$25",
-    unit: "/ walk",
-    description:
-      "A energizing walk around the neighborhood or local trails to keep your pup happy, healthy, and worn out in the best way.",
-    features: [
-      "30-45 minute walks",
-      "Fresh water & treats",
-      "Photo update after every walk",
-      "Flexible scheduling",
-    ],
-  },
-  {
-    icon: "🚪",
-    title: "Drop-In Visits",
-    price: "$20",
-    unit: "/ visit",
-    description:
-      "A quick, caring check-in at your home for feeding, potty breaks, playtime, and companionship while you're away for the day.",
-    features: [
-      "15-30 minute visits",
-      "Feeding & fresh water",
-      "Potty breaks & playtime",
-      "Mail & light home check",
-    ],
-  },
-  {
-    icon: "☀️",
-    title: "Doggy Daycare",
-    price: "$40",
-    unit: "/ day",
-    description:
-      "A full day of supervised play, socialization, and exercise so your dog comes home happy, tired, and well cared for.",
-    features: [
-      "Supervised group play",
-      "Rest & quiet time",
-      "Midday feeding available",
-      "Great for social pups",
-    ],
-  },
-  {
-    icon: "🚗",
-    title: "Pet Taxi",
-    price: "$30",
-    unit: "/ trip",
-    description:
-      "Safe, comfortable transportation for your dog to and from vet appointments, groomers, or daycare when you can't make the drive yourself.",
-    features: [
-      "Door-to-door pickup",
-      "Secure, comfortable ride",
-      "Vet & groomer runs",
-      "Available by request",
-    ],
-  },
-  {
-    icon: "🎾",
-    title: "Meet & Greet",
-    price: "Free",
-    unit: "",
-    description:
-      "A no-cost introductory visit so your dog can get comfortable with us before their first booking, and you can ask any questions.",
-    features: [
-      "30 minute introduction",
-      "Discuss routines & needs",
-      "No obligation",
-      "Available by appointment",
-    ],
-  },
-];
-
-const steps = [
-  {
-    number: "1",
-    title: "Book a Meet & Greet",
-    description:
-      "Reach out and schedule a free introductory visit so we can meet your pup and learn their routine.",
-  },
-  {
-    number: "2",
-    title: "Choose Your Service",
-    description:
-      "Pick the option that fits your needs, from a quick drop-in visit to overnight boarding.",
-  },
-  {
-    number: "3",
-    title: "Relax, We've Got This",
-    description:
-      "Enjoy peace of mind with regular photo updates while your dog gets the care and attention they deserve.",
-  },
-];
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Trail from '../components/sections/Trail.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Icon from '../components/ui/Icon.astro';
+import { SERVICES } from '../consts';
+import heroImg from '../assets/dog7.jpeg';
 ---
 
-<Layout>
-  <main class="bg-cream">
-    <!-- Hero -->
-    <section
-      class="relative py-24 bg-gradient-to-br from-forest-50 via-white to-gold-50 overflow-hidden"
-    >
-      <div
-        class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-forest-200/40 rounded-full blur-3xl"
-      >
-      </div>
-      <div
-        class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 bg-gold-200/40 rounded-full blur-3xl"
-      >
-      </div>
+<Layout title="Services & Rates" description="Overnight boarding, dog walking, drop-in visits, daycare, pet taxi and free meet & greets in Redwood City.">
+  <PageHero kicker="Services & rates" image={heroImg} imageAlt="Two doodles out on a walk" seed={31}>
+    <Fragment slot="title">Care made for <span class="italic-accent">your dog.</span></Fragment>
+    From quick check-ins to overnight stays, every service is flexible, loving, and designed around your dog’s routine.
+    <Fragment slot="actions">
+      <a href="/contact/" class="btn">Book a meet &amp; greet <span class="arrow"><Icon name="arrow" size={16} /></span></a>
+    </Fragment>
+  </PageHero>
 
-      <div class="container mx-auto px-6 relative text-center">
-        <p class="text-gold-600 font-bold uppercase tracking-wide mb-3">
-          Our Services
-        </p>
-        <h1 class="text-3xl md:text-5xl font-bold text-forest-900 mb-6">
-          Care Made For <span class="text-forest-500">Your Dog</span>
-        </h1>
-        <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
-          From quick check-ins to overnight stays, {businessName} offers a range
-          of flexible, loving pet care services designed around your dog's needs.
-        </p>
-        <a
-          href="/contact"
-          class="inline-block bg-forest-500 hover:bg-gold-400 text-white font-bold px-8 py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
-        >
-          Book a Meet & Greet
-        </a>
+  <section class="section passes">
+    <div class="wrap">
+      <div class="head">
+        <p class="label" data-reveal>Trail passes</p>
+        <p class="note" data-reveal style="--d:1">Every pass includes photo updates, fresh water and a whole lot of love.</p>
       </div>
-    </section>
-
-    <!-- Services Grid -->
-    <section class="py-20">
-      <div class="container mx-auto px-6">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {
-            services.map((service) => (
-              <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                <div class="w-14 h-14 flex items-center justify-center rounded-full bg-forest-50 text-2xl mb-5">
-                  {service.icon}
-                </div>
-                <h3 class="text-xl font-bold text-forest-900 mb-2">
-                  {service.title}
-                </h3>
-                <div class="flex items-baseline gap-1 mb-4">
-                  <span class="text-2xl font-bold text-gold-500">
-                    {service.price}
-                  </span>
-                  <span class="text-sm text-gray-500">{service.unit}</span>
-                </div>
-                <p class="text-gray-600 mb-6">{service.description}</p>
-                <ul class="mt-auto space-y-2">
-                  {service.features.map((feature) => (
-                    <li class="flex items-start gap-2 text-sm text-gray-700">
-                      <span class="text-forest-500 font-bold">✓</span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+      <div class="grid">
+        {SERVICES.map((s, i) => (
+          <article class:list={['pass', { free: s.price === 'Free' }]} data-reveal style={`--d:${i % 3}`}>
+            <header>
+              <span class="code">Pass No. {s.code}</span>
+              <h2>{s.title}</h2>
+              <p>{s.description}</p>
+            </header>
+            <div class="stub">
+              <div class="price">
+                <strong>{s.price}</strong>
+                {s.unit && <span>per {s.unit}</span>}
               </div>
-            ))
-          }
-        </div>
+              <ul>
+                {s.features.map((f) => <li><Icon name="check" size={16} />{f}</li>)}
+              </ul>
+              <a href="/contact/" class="book">Book this <Icon name="arrow" size={16} /></a>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- How It Works -->
-    <section class="py-20 bg-forest-50">
-      <div class="container mx-auto px-6">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <p class="text-gold-600 font-bold uppercase tracking-wide mb-3">
-            Getting Started
-          </p>
-          <h2 class="text-3xl md:text-4xl font-bold text-forest-900">
-            How It Works
-          </h2>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-10">
-          {
-            steps.map((step) => (
-              <div class="text-center">
-                <div class="w-16 h-16 mx-auto flex items-center justify-center rounded-full bg-forest-500 text-white text-2xl font-bold mb-5 shadow-md">
-                  {step.number}
-                </div>
-                <h3 class="text-xl font-bold text-forest-900 mb-2">
-                  {step.title}
-                </h3>
-                <p class="text-gray-600 max-w-xs mx-auto">
-                  {step.description}
-                </p>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="py-20 bg-forest-900">
-      <div class="container mx-auto px-6 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
-          Ready to Book Your Dog's Care?
-        </h2>
-        <p class="text-forest-100 max-w-xl mx-auto mb-8">
-          Let's set up a free meet-and-greet so your dog can get comfortable
-          with us before their first stay.
-        </p>
-        <a
-          href="/contact"
-          class="inline-block bg-gold-400 hover:bg-gold-300 text-forest-950 font-bold px-8 py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
-        >
-          Get in Touch
-        </a>
-      </div>
-    </section>
-  </main>
+  <Trail tag="Getting started" />
+  <Testimonials />
 </Layout>
+
+<style>
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .label { color: var(--redwood); }
+  .note { color: var(--ink-soft); max-width: 40ch; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .pass {
+    --c: var(--paper-2);
+    background: var(--c);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    -webkit-mask: radial-gradient(circle 15px at 0 var(--cut), #0000 98%, #000) left/51% 100% no-repeat,
+                  radial-gradient(circle 15px at 100% var(--cut), #0000 98%, #000) right/51% 100% no-repeat;
+            mask: radial-gradient(circle 15px at 0 var(--cut), #0000 98%, #000) left/51% 100% no-repeat,
+                  radial-gradient(circle 15px at 100% var(--cut), #0000 98%, #000) right/51% 100% no-repeat;
+    --cut: 58%;
+    transition: transform 0.45s var(--ease);
+  }
+  .pass:hover { transform: translateY(-6px) rotate(-0.6deg); }
+  .pass:nth-child(3n + 2) { --c: var(--forest); color: var(--paper); }
+  .pass.free { --c: var(--sun); color: var(--forest-deep); }
+  .pass header { padding: 2rem 2rem 1.5rem; display: grid; gap: 0.8rem; align-content: start; }
+  .code { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--redwood); }
+  .pass:nth-child(3n + 2) .code { color: var(--sun); }
+  .pass.free .code { color: var(--redwood-deep); }
+  .pass h2 { font-size: clamp(1.8rem, 2.6vw, 2.3rem); }
+  .pass header p { opacity: 0.8; font-size: 0.98rem; }
+  .stub {
+    border-top: 2px dashed color-mix(in srgb, currentColor 25%, transparent);
+    padding: 1.5rem 2rem 2rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .price { display: flex; align-items: baseline; gap: 0.6rem; }
+  .price strong { font-family: var(--font-display); font-weight: 500; font-size: 3.2rem; line-height: 1; letter-spacing: -0.03em; }
+  .price span { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: 0.95rem; }
+  li { display: flex; gap: 0.55rem; align-items: center; }
+  li :global(svg) { color: var(--moss); flex: none; }
+  .pass:nth-child(3n + 2) li :global(svg) { color: var(--sun); }
+  .pass.free li :global(svg) { color: var(--forest); }
+  .book {
+    justify-self: start;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-weight: 650;
+    text-decoration: none;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    border: 1.5px solid currentColor;
+    transition: background 0.25s, color 0.25s;
+  }
+  .book:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .pass:nth-child(3n + 2) .book:hover { background: var(--sun); color: var(--forest-deep); border-color: var(--sun); }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>

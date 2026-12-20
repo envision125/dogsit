@@ -1,0 +1,146 @@
+---
+import { Image } from 'astro:assets';
+import Topo from '../ui/Topo.astro';
+import Treeline from '../ui/Treeline.astro';
+import Seal from '../ui/Seal.astro';
+import Icon from '../ui/Icon.astro';
+import { CONTACT } from '../../consts';
+
+import walk from '../../assets/dog7.jpeg';
+import field from '../../assets/whitedog.jpeg';
+import fountain from '../../assets/dog4.jpeg';
+---
+
+<section class="hero on-dark">
+  <Topo seed={21} peaks={4} opacity={0.16} />
+
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="label kicker" data-reveal>Dog care · {CONTACT.area}</p>
+      <h1 class="display-xl" data-reveal style="--d:1">
+        Tall trees.<br />
+        Happy tails.<br />
+        <span class="italic-accent">Trusted care.</span>
+      </h1>
+      <p class="lede" data-reveal style="--d:2">
+        Walks, drop-ins, daycare and cozy overnight stays for the Peninsula’s best pups. One loving
+        home, constant photo updates, and zero worry while you’re away.
+      </p>
+      <div class="actions" data-reveal style="--d:3">
+        <a href="/contact/" class="btn">
+          Book a free meet &amp; greet <span class="arrow"><Icon name="arrow" size={16} /></span>
+        </a>
+        <a href="/services/" class="btn btn--ghost">
+          See services &amp; rates <span class="arrow"><Icon name="arrow" size={16} /></span>
+        </a>
+      </div>
+      <ul class="proof" data-reveal style="--d:4">
+        <li><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><Icon name="star" size={16} /><span>5-paw rated</span></li>
+        <li><Icon name="camera" size={18} /><span>Daily photo updates</span></li>
+      </ul>
+    </div>
+
+    <div class="stack" aria-label="Dogs in our care">
+      <figure class="card c1" data-reveal style="--d:2">
+        <Image src={walk} alt="Two doodles on a sidewalk walk, leashes in hand" widths={[360, 640]} sizes="(max-width: 880px) 46vw, 300px" loading="eager" />
+        <figcaption>Pack walk, 4:30pm</figcaption>
+      </figure>
+      <figure class="card c2" data-reveal style="--d:3">
+        <Image src={field} alt="A fluffy doodle sitting happily in a grassy park" widths={[360, 640]} sizes="(max-width: 880px) 46vw, 300px" loading="eager" />
+        <figcaption>Park zoomies</figcaption>
+      </figure>
+      <figure class="card c3" data-reveal style="--d:4">
+        <Image src={fountain} alt="A curly-haired dog posing by a fountain downtown" widths={[360, 640]} sizes="(max-width: 880px) 46vw, 300px" />
+        <figcaption>Fountain photo op</figcaption>
+      </figure>
+      <Seal class="seal-pos" size="clamp(7.5rem, 12vw, 10rem)" />
+    </div>
+  </div>
+
+  <Treeline front="var(--paper)" back="var(--moss)" seed={5} class="hero-trees" />
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(8rem, 14vw, 10.5rem);
+    overflow: hidden;
+    color: var(--paper);
+    isolation: isolate;
+  }
+  .hero :global(.topo) { color: var(--sage); z-index: -1; }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .copy { display: grid; gap: 1.75rem; justify-items: start; }
+  .kicker { color: var(--sun); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .proof li { display: flex; align-items: center; gap: 0.25rem; }
+  .proof :global(svg) { color: var(--sun); }
+  .proof span { margin-left: 0.4rem; opacity: 0.85; }
+
+  /* polaroid stack */
+  .stack {
+    position: relative;
+    aspect-ratio: 0.86;
+    width: 100%;
+    max-width: 520px;
+    justify-self: end;
+  }
+  .card {
+    position: absolute;
+    margin: 0;
+    width: 58%;
+    padding: 0.6rem 0.6rem 0;
+    background: var(--paper);
+    border-radius: 6px;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.6s var(--ease);
+  }
+  .card :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .card figcaption {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--ink);
+    font-size: 0.95rem;
+    padding: 0.55rem 0.2rem 0.7rem;
+  }
+  .c1 { left: 0; top: 6%; --r: -7deg; z-index: 2; }
+  .c2 { right: 0; top: 0; --r: 5deg; z-index: 1; }
+  .c3 { left: 24%; top: 38%; --r: -1.5deg; z-index: 3; }
+  .card.is-in, .no-js .card { transform: rotate(var(--r)); }
+  .card:hover { transform: rotate(0deg) translateY(-8px) scale(1.03) !important; z-index: 5; }
+  .stack :global(.seal-pos) {
+    position: absolute;
+    right: -2%;
+    bottom: 2%;
+    z-index: 4;
+  }
+  .hero :global(.hero-trees) { position: relative; z-index: 1; }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+    .stack { justify-self: center; max-width: 440px; margin-top: 1rem; }
+  }
+</style>

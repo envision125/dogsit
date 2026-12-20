@@ -1,15 +1,60 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-import Slider from "../components/Slider.astro";
-import Review from '../components/ReviewSection.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Hero from '../components/sections/Hero.astro';
+import Marquee from '../components/sections/Marquee.astro';
+import FieldNotes from '../components/sections/FieldNotes.astro';
+import ServiceIndex from '../components/sections/ServiceIndex.astro';
+import Trail from '../components/sections/Trail.astro';
+import PackAlbum from '../components/sections/PackAlbum.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import CheckInForm from '../components/sections/CheckInForm.astro';
+import Icon from '../components/ui/Icon.astro';
+import { CONTACT } from '../consts';
 ---
 
 <Layout>
-	<Welcome />
-	
+  <Hero />
+  <Marquee />
+  <FieldNotes />
+  <ServiceIndex />
+  <Trail />
+  <PackAlbum />
+  <Testimonials />
 
+  <section class="section talk" id="contact">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="label" data-reveal>Field notes · 04</p>
+        <h2 class="display-lg" data-reveal style="--d:1">Let’s talk about<br /><span class="italic-accent">your pup.</span></h2>
+        <p class="lede" data-reveal style="--d:2">
+          Questions, or ready for a meet &amp; greet? Fill out the permit and we’ll get back to you shortly.
+        </p>
+        <ul class="direct" data-reveal style="--d:3">
+          <li><Icon name="phone" /><a href={CONTACT.phoneHref}>{CONTACT.phone}</a></li>
+          <li><Icon name="mail" /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          <li><Icon name="pin" /><span>{CONTACT.area}</span></li>
+        </ul>
+      </div>
+      <div data-reveal style="--d:2"><CheckInForm id="home" compact /></div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .copy { display: grid; gap: 1.5rem; position: sticky; top: 7rem; }
+  .label { color: var(--redwood); }
+  .direct { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 0.85rem; }
+  .direct li { display: flex; gap: 0.75rem; align-items: center; font-weight: 500; }
+  .direct :global(svg) { color: var(--redwood); flex: none; }
+  .direct a { text-decoration-color: var(--sun); text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .copy { position: static; }
+  }
+</style>

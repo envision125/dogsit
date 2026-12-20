@@ -1,0 +1,81 @@
+---
+import Topo from '../ui/Topo.astro';
+import Icon from '../ui/Icon.astro';
+import { TESTIMONIALS } from '../../consts';
+---
+<section class="section reviews on-dark" id="clients">
+  <Topo seed={42} peaks={3} opacity={0.12} />
+  <div class="wrap">
+    <p class="label" data-reveal>Trail log · Happy clients</p>
+    <h2 class="display-lg" data-reveal style="--d:1">Don’t take our word.<br /><span class="italic-accent">Take theirs.</span></h2>
+
+    <div class="cards">
+      {TESTIMONIALS.map((t, i) => (
+        <figure class="card" data-reveal style={`--d:${i + 1}`}>
+          <div class="stars" aria-label="5 out of 5 paws">
+            {[1, 2, 3, 4, 5].map(() => <Icon name="paw" size={16} />)}
+          </div>
+          <blockquote>“{t.quote}”</blockquote>
+          <figcaption>
+            <span class="avatar" aria-hidden="true">{t.name.split(/[\s&]+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('')}</span>
+            <span>
+              <strong>{t.name}</strong>
+              <small>{t.pup}</small>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .reviews { overflow: hidden; isolation: isolate; }
+  .reviews :global(.topo) { color: var(--sage); z-index: -1; }
+  .label { color: var(--sun); }
+  h2 { margin-top: 1rem; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    align-items: start;
+  }
+  .card {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: grid;
+    gap: 1.5rem;
+    position: relative;
+    background-image: repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--moss) 14%, transparent) 31px 32px);
+    background-position: 0 1.4rem;
+  }
+  .card:nth-child(2) { margin-top: 3rem; background-color: var(--sun); }
+  .card:nth-child(3) { margin-top: 1.5rem; }
+  .stars { display: flex; gap: 0.3rem; color: var(--redwood); }
+  blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  figcaption { display: flex; align-items: center; gap: 0.85rem; }
+  .avatar {
+    width: 2.8rem; height: 2.8rem;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--forest);
+    color: var(--sun);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  figcaption strong { display: block; font-weight: 650; }
+  figcaption small { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: 1fr; }
+    .card:nth-child(n) { margin-top: 0; }
+  }
+</style>

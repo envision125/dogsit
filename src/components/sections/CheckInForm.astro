@@ -1,0 +1,180 @@
+---
+import Icon from '../ui/Icon.astro';
+import { SERVICES, FORMSPREE_ID } from '../../consts';
+interface Props { id?: string; compact?: boolean }
+const { id = 'checkin', compact = false } = Astro.props;
+const f = (name: string) => `${id}-${name}`;
+---
+<form
+  class="permit"
+  action={`https://formspree.io/f/${FORMSPREE_ID}`}
+  method="POST"
+  data-checkin
+  novalidate
+>
+  <div class="permit-head">
+    <span class="stamp">Check-in permit</span>
+    <span class="no">Form No. DS-{new Date().getFullYear()}</span>
+  </div>
+
+  <div class="fields">
+    <label class="field">
+      <span>Your name</span>
+      <input id={f('name')} name="name" type="text" autocomplete="name" required placeholder="Jane Doe" />
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input id={f('email')} name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+    </label>
+    <label class="field">
+      <span>Pup’s name &amp; breed</span>
+      <input id={f('pup')} name="pup" type="text" placeholder="Biscuit, mini doodle" />
+    </label>
+    <label class="field">
+      <span>Service</span>
+      <select id={f('service')} name="service">
+        {SERVICES.map((s) => <option selected={s.title === 'Meet & Greet'}>{s.title}</option>)}
+        <option>Not sure yet</option>
+      </select>
+    </label>
+    {!compact && (
+      <label class="field wide">
+        <span>Dates (if you know them)</span>
+        <input id={f('dates')} name="dates" type="text" placeholder="e.g. Mar 12 – Mar 16" />
+      </label>
+    )}
+    <label class="field wide">
+      <span>Tell us about your pup</span>
+      <textarea id={f('message')} name="message" rows={compact ? 3 : 5} required placeholder="Routines, quirks, favorite toys…"></textarea>
+    </label>
+  </div>
+
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+
+  <div class="foot">
+    <button type="submit" class="btn btn--forest">
+      <span data-label>Send it over</span> <span class="arrow"><Icon name="arrow" size={16} /></span>
+    </button>
+    <p class="status" role="status" aria-live="polite" data-status></p>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-checkin]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const label = form.querySelector<HTMLElement>('[data-label]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'status';
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        status.textContent = 'Please fill in your name, a valid email and a short message.';
+        status.classList.add('is-error');
+        form.querySelector<HTMLElement>(':invalid')?.focus();
+        return;
+      }
+      btn.disabled = true;
+      label.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          form.classList.remove('was-validated');
+          status.textContent = 'Got it! We’ll be in touch within a day. Treats are on standby.';
+          status.classList.add('is-ok');
+        } else {
+          const data = await res.json().catch(() => ({}));
+          const msg = data?.errors?.map((x: { message: string }) => x.message).join(', ');
+          throw new Error(msg || 'Something went wrong.');
+        }
+      } catch (err) {
+        status.textContent = `${(err as Error).message} Please try again or call us.`;
+        status.classList.add('is-error');
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Send it over';
+      }
+    });
+  });
+</script>
+
+<style>
+  .permit {
+    background: #fffaf0;
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    box-shadow: 0 40px 70px -40px rgba(17, 32, 24, 0.55), 0 0 0 1px var(--paper-3);
+    position: relative;
+    /* ticket notches */
+    -webkit-mask: radial-gradient(circle 14px at 0 5.25rem, #0000 98%, #000) left/51% 100% no-repeat,
+                  radial-gradient(circle 14px at 100% 5.25rem, #0000 98%, #000) right/51% 100% no-repeat;
+            mask: radial-gradient(circle 14px at 0 5.25rem, #0000 98%, #000) left/51% 100% no-repeat,
+                  radial-gradient(circle 14px at 100% 5.25rem, #0000 98%, #000) right/51% 100% no-repeat;
+  }
+  .permit-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 2px dashed var(--paper-3);
+  }
+  .stamp { color: var(--redwood); transform: rotate(-3deg); }
+  .no { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.08em; }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1.25rem;
+  }
+  .field { display: grid; gap: 0.4rem; }
+  .field.wide { grid-column: 1 / -1; }
+  .field > span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  input, select, textarea {
+    font: inherit;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1.5px solid var(--ink);
+    border-radius: 0;
+    padding: 0.55rem 0 0.6rem;
+    width: 100%;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  select { appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231b1a16' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right 0.25rem center no-repeat; cursor: pointer; }
+  textarea { resize: vertical; min-height: 5rem; }
+  ::placeholder { color: #a19883; }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--redwood);
+    background: color-mix(in srgb, var(--sun) 10%, transparent);
+  }
+  .was-validated :invalid { border-color: #c0392b; }
+  .hp { position: absolute; left: -9999px; }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .foot button[disabled] { opacity: 0.7; cursor: progress; }
+  .status { font-size: 0.95rem; flex: 1 1 14rem; }
+  .status.is-ok { color: var(--moss); font-weight: 600; }
+  .status.is-error { color: #b03a24; }
+  @media (max-width: 600px) {
+    .fields { grid-template-columns: 1fr; }
+  }
+</style>

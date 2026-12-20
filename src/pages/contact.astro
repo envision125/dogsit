@@ -1,107 +1,62 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import CheckInForm from '../components/sections/CheckInForm.astro';
+import Icon from '../components/ui/Icon.astro';
+import { CONTACT } from '../consts';
 ---
 
-<Layout>
-  <main class="relative py-24 bg-gradient-to-br from-forest-50 via-white to-gold-50 overflow-hidden">
-    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-forest-200/40 rounded-full blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 bg-gold-200/40 rounded-full blur-3xl"></div>
+<Layout title="Contact" description="Book a free meet & greet or ask a question. DWAG SIT dog care in Redwood City.">
+  <PageHero kicker="Contact" seed={57}>
+    <Fragment slot="title">Say hi. <span class="italic-accent">We’ll bring treats.</span></Fragment>
+    Questions about our services, or ready to book a meet &amp; greet? Send a note and we’ll get back to you shortly.
+  </PageHero>
 
-    <div class="container mx-auto px-6 relative">
-      <div class="max-w-2xl mx-auto text-center mb-12">
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-          Get In <span class="text-forest-500">Touch</span>
-        </h1>
-        <p class="text-lg text-gray-600">
-          Questions about our services or ready to book a meet-and-greet?
-          Send us a message and we'll get back to you shortly.
+  <section class="section contact">
+    <div class="wrap grid">
+      <aside class="info">
+        <a class="tile" href={CONTACT.phoneHref} data-reveal>
+          <Icon name="phone" size={22} />
+          <span class="k">Call or text</span>
+          <span class="v">{CONTACT.phone}</span>
+        </a>
+        <a class="tile" href={`mailto:${CONTACT.email}`} data-reveal style="--d:1">
+          <Icon name="mail" size={22} />
+          <span class="k">Email</span>
+          <span class="v">{CONTACT.email}</span>
+        </a>
+        <div class="tile" data-reveal style="--d:2">
+          <Icon name="pin" size={22} />
+          <span class="k">Service area</span>
+          <span class="v">{CONTACT.area}</span>
+        </div>
+        <p class="tip" data-reveal style="--d:3">
+          <Icon name="paw" size={18} /> New here? Choose <strong>Meet &amp; Greet</strong>. It’s free, and the best way to start.
         </p>
-      </div>
-
-      <div class="max-w-xl mx-auto bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border border-gray-100 p-8 md:p-10">
-        <div data-fs-success class="mb-6 rounded-lg bg-green-50 border border-green-200 text-green-700 px-4 py-3 text-sm font-medium"></div>
-        <div data-fs-error class="mb-6 rounded-lg bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm font-medium"></div>
-
-        <form id="contactForm" method="POST" action="https://formspree.io/f/xwlejaky" class="space-y-5">
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label for="name" class="block text-sm font-semibold text-gray-700 mb-1.5">Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                placeholder="Your full name"
-                data-fs-field
-                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-forest-400 transition"
-              />
-              <span data-fs-error="name" class="block text-sm text-red-600 mt-1"></span>
-            </div>
-            <div>
-              <label for="email" class="block text-sm font-semibold text-gray-700 mb-1.5">Email</label>
-              <input
-                type="email"
-                id="email"
-                name="_replyto"
-                required
-                placeholder="you@example.com"
-                data-fs-field
-                class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-forest-400 transition"
-              />
-              <span data-fs-error="_replyto" class="block text-sm text-red-600 mt-1"></span>
-            </div>
-          </div>
-
-          <div>
-            <label for="subject" class="block text-sm font-semibold text-gray-700 mb-1.5">Subject</label>
-            <input
-              type="text"
-              id="subject"
-              name="subject"
-              required
-              placeholder="What's this about?"
-              data-fs-field
-              class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-forest-400 transition"
-            />
-            <span data-fs-error="subject" class="block text-sm text-red-600 mt-1"></span>
-          </div>
-
-          <div>
-            <label for="message" class="block text-sm font-semibold text-gray-700 mb-1.5">Message</label>
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows="5"
-              placeholder="Tell us about your pup..."
-              data-fs-field
-              class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-forest-400 transition resize-none"
-            ></textarea>
-            <span data-fs-error="message" class="block text-sm text-red-600 mt-1"></span>
-          </div>
-
-          <button
-            type="submit"
-            data-fs-submit-btn
-            class="w-full bg-forest-500 hover:bg-gold-400 text-white font-bold py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            Send Message
-          </button>
-        </form>
-      </div>
+      </aside>
+      <div data-reveal style="--d:1"><CheckInForm id="contact" /></div>
     </div>
-  </main>
-
-  <script>
-    import { initForm } from "@formspree/ajax";
-
-    initForm({ formElement: "#contactForm", formId: "xwlejaky" });
-  </script>
-
-  <style>
-    [data-fs-success]:empty,
-    [data-fs-error]:empty {
-      display: none;
-    }
-  </style>
+  </section>
 </Layout>
+
+<style>
+  .contact { padding-top: clamp(3rem, 7vw, 5rem); }
+  .grid { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .info { display: grid; gap: 1rem; }
+  .tile {
+    display: grid;
+    gap: 0.3rem;
+    padding: 1.5rem 1.6rem;
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    text-decoration: none;
+    transition: background 0.3s, transform 0.4s var(--ease);
+  }
+  a.tile:hover { background: var(--sun); transform: translateX(6px); }
+  .tile :global(svg) { color: var(--redwood); margin-bottom: 0.5rem; }
+  .k { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+  .v { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .tip { display: flex; gap: 0.6rem; align-items: flex-start; color: var(--ink-soft); font-size: 0.95rem; padding: 0.5rem 0.25rem; }
+  .tip :global(svg) { color: var(--redwood); flex: none; margin-top: 0.2rem; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>

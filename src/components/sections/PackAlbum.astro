@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import a from '../../assets/browndog.jpeg';
+import b from '../../assets/dog6.jpeg';
+import c from '../../assets/dogcat.jpeg';
+import d from '../../assets/pet1.jpg';
+import e from '../../assets/dog4.jpeg';
+import f from '../../assets/dog9.jpg';
+import g from '../../assets/whitedog.jpeg';
+import h from '../../assets/pet6.jpg';
+
+const photos = [
+  { src: a, alt: 'Curly brown doodle sitting by a downtown fountain', cap: 'Fountain regular', tall: true },
+  { src: d, alt: 'Small terrier sprinting across a grassy field', cap: 'Full send' },
+  { src: b, alt: 'Doodle in a bandana posing with a giant teddy bear', cap: 'Made a new friend', tall: true },
+  { src: f, alt: 'Golden retriever on a leash in a forest clearing', cap: 'Trail time' },
+  { src: c, alt: 'Doodle in a floral harness at an arcade', cap: 'Arcade night', tall: true },
+  { src: h, alt: 'Two corgis in bandanas waiting by a gate', cap: 'Waiting for the bus' },
+  { src: g, alt: 'Fluffy doodle with tongue out in the park', cap: 'Tongue out Tuesday', tall: true },
+  { src: e, alt: 'Doodle posing at a fountain plaza', cap: 'Model behavior' },
+];
+---
+<section class="section album" id="pack">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label" data-reveal>The pack album</p>
+        <h2 class="display-lg" data-reveal style="--d:1">Good dogs,<br /><span class="italic-accent">great days.</span></h2>
+      </div>
+      <p class="lede" data-reveal style="--d:2">
+        A peek at the regulars. Every guest gets their own photo shoot, and you get the updates
+        in your inbox while they’re with us.
+      </p>
+    </div>
+
+    <div class="masonry">
+      {photos.map((p, i) => (
+        <figure class:list={['shot', { tall: p.tall }]} data-reveal style={`--d:${i % 4}; --tilt:${[-2, 1.5, -1, 2][i % 4]}deg`}>
+          <Image src={p.src} alt={p.alt} widths={[400, 700]} sizes="(max-width: 700px) 50vw, 300px" />
+          <figcaption><span>No. {String(i + 1).padStart(3, '0')}</span>{p.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .label { color: var(--redwood); }
+  .head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  .head h2 { margin-top: 1rem; }
+  .masonry {
+    column-count: 4;
+    column-gap: 1.25rem;
+  }
+  .shot {
+    break-inside: avoid;
+    margin: 0 0 1.25rem;
+    background: #fffaf0;
+    padding: 0.55rem 0.55rem 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 20px 30px -24px rgba(27, 26, 22, 0.6);
+    transition: transform 0.5s var(--ease);
+  }
+  .shot.is-in { transform: rotate(var(--tilt)); }
+  .shot:hover { transform: rotate(0) scale(1.03) !important; }
+  .shot :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .shot.tall :global(img) { aspect-ratio: 3 / 4; }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    padding: 0.6rem 0.25rem 0.75rem;
+  }
+  figcaption span {
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: 0.68rem;
+    color: var(--redwood);
+    letter-spacing: 0.08em;
+    order: 2;
+  }
+  @media (max-width: 1000px) { .masonry { column-count: 3; } }
+  @media (max-width: 760px) {
+    .head { grid-template-columns: 1fr; }
+    .masonry { column-count: 2; column-gap: 0.8rem; }
+    .shot { margin-bottom: 0.8rem; }
+    figcaption { font-size: 0.85rem; }
+    figcaption span { display: none; }
+  }
+</style>

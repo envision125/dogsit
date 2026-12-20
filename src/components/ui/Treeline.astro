@@ -1,0 +1,55 @@
+---
+/**
+ * Layered redwood silhouette used to transition between sections.
+ * `back` and `front` are fill colors. Generated deterministically from `seed`.
+ */
+interface Props { front?: string; back?: string; seed?: number; class?: string }
+const { front = 'var(--paper)', back = 'var(--moss)', seed = 3, class: cls = '' } = Astro.props;
+
+let s = seed;
+const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const W = 1440, H = 220;
+
+/** One conifer: a narrow trunk-less spire with three stepped tiers. */
+function tree(cx: number, h: number, w: number) {
+  const base = H + 2;
+  const top = H - h;
+  const tiers = 4;
+  const pts: [number, number, number][] = [];
+  for (let t = 1; t <= tiers; t++) {
+    const y = top + (h * t) / (tiers + 0.4);
+    const spread = (w / 2) * (0.35 + (0.65 * t) / tiers);
+    pts.push([y, spread, spread * 0.55]);
+  }
+  const f = (n: number) => n.toFixed(1);
+  // right side: tip → bottom; left side: bottom → tip
+  const right = pts.flatMap(([y, o, i]) => [`${f(cx + i)},${f(y - h * 0.04)}`, `${f(cx + o)},${f(y)}`]);
+  const left = [...pts].reverse().flatMap(([y, o, i]) => [`${f(cx - o)},${f(y)}`, `${f(cx - i)},${f(y - h * 0.04)}`]);
+  return `M${f(cx - w / 2)},${base} L${left.join(' L')} L${f(cx)},${f(top)} L${right.join(' L')} L${f(cx + w / 2)},${base} Z `;
+}
+
+function forest(minH: number, maxH: number, gap: number, widthRatio: number) {
+  let d = '';
+  let x = -20;
+  while (x < W + 40) {
+    const h = minH + rand() * (maxH - minH);
+    d += tree(x, h, h * widthRatio * (0.8 + rand() * 0.4));
+    x += gap * (0.55 + rand() * 0.9);
+  }
+  return d;
+}
+const backPath = forest(90, 210, 52, 0.42);
+const frontPath = forest(40, 120, 40, 0.5) + ` M0,${H - 14} L${W},${H - 14} L${W},${H + 2} L0,${H + 2} Z`;
+---
+<svg class={`treeline ${cls}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+  <path d={backPath} fill={back} />
+  <path d={frontPath} fill={front} />
+</svg>
+<style>
+  .treeline {
+    display: block;
+    width: 100%;
+    height: clamp(80px, 12vw, 170px);
+    margin-bottom: -1px;
+  }
+</style>

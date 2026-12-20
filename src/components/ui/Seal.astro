@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logoblack.jpg';
+interface Props { size?: string; text?: string; class?: string }
+const { size = '11rem', text = 'Trusted care in the redwoods ✦ Redwood City ✦ ', class: cls = '' } = Astro.props;
+const id = `seal-${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class={`seal ${cls}`} style={`--size:${size}`}>
+  <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id={id} d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
+    <text><textPath href={`#${id}`} textLength="510">{text.toUpperCase()}</textPath></text>
+  </svg>
+  <Image src={logo} alt="DWAG SIT logo" width={240} height={240} class="seal-logo" />
+</div>
+<style>
+  .seal {
+    width: var(--size);
+    aspect-ratio: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--sun);
+    color: var(--forest-deep);
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.55);
+  }
+  .seal-ring {
+    position: absolute;
+    inset: 0;
+    animation: spin 26s linear infinite;
+  }
+  .seal-ring text {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    fill: currentColor;
+  }
+  .seal-logo {
+    width: 62%;
+    height: 62%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #000;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
